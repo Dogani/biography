@@ -7,39 +7,39 @@ export default function Hero() {
       {/* Background decoration */}
       <div className="bg-grid absolute inset-0" aria-hidden="true" />
       <div
-        className="absolute -top-32 left-1/2 h-96 w-[42rem] -translate-x-1/2 rounded-full bg-cyan-500/20 blur-3xl"
+        className="absolute -top-32 left-1/2 h-96 w-[42rem] -translate-x-1/2 rounded-full bg-cyan-400/25 blur-3xl dark:bg-cyan-500/20"
         aria-hidden="true"
       />
       <div
-        className="absolute -right-32 top-40 h-80 w-80 rounded-full bg-indigo-500/20 blur-3xl"
+        className="absolute -right-32 top-40 h-80 w-80 rounded-full bg-indigo-400/25 blur-3xl dark:bg-indigo-500/20"
         aria-hidden="true"
       />
       <div
-        className="absolute -left-32 top-64 h-72 w-72 rounded-full bg-violet-500/15 blur-3xl"
+        className="absolute -left-32 top-64 h-72 w-72 rounded-full bg-violet-400/20 blur-3xl dark:bg-violet-500/15"
         aria-hidden="true"
       />
 
       <div className="relative mx-auto flex min-h-[calc(100vh-4rem)] max-w-6xl flex-col items-center justify-center px-6 py-20 text-center">
-        <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-1.5 text-xs font-medium text-emerald-300">
+        <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 text-xs font-medium text-emerald-700 dark:border-emerald-400/30 dark:bg-emerald-400/10 dark:text-emerald-300">
           <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75 dark:bg-emerald-400" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500 dark:bg-emerald-400" />
           </span>
           {profile.availability}
         </span>
 
-        <p className="mt-8 text-sm font-semibold uppercase tracking-[0.3em] text-cyan-300">
+        <p className="mt-8 text-sm font-semibold uppercase tracking-[0.3em] text-cyan-700 dark:text-cyan-300">
           {profile.title}
         </p>
 
-        <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl">
+        <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-6xl lg:text-7xl dark:text-white">
           {profile.name.split(' ').slice(0, 2).join(' ')}{' '}
-          <span className="bg-gradient-to-r from-cyan-300 via-sky-400 to-indigo-400 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-cyan-600 via-sky-600 to-indigo-600 bg-clip-text text-transparent dark:from-cyan-300 dark:via-sky-400 dark:to-indigo-400">
             {profile.name.split(' ').slice(2).join(' ')}
           </span>
         </h1>
 
-        <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+        <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
           {profile.tagline}
         </p>
 
@@ -50,9 +50,9 @@ export default function Hero() {
             return (
               <span
                 key={skill.name}
-                className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-slate-200"
+                className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:shadow-none"
               >
-                <Icon className="h-4 w-4 text-cyan-300" />
+                <Icon className="h-4 w-4 text-cyan-600 dark:text-cyan-300" />
                 {skill.name}
               </span>
             )
@@ -70,7 +70,7 @@ export default function Hero() {
           </a>
           <a
             href={`mailto:${profile.email}`}
-            className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-slate-100 transition hover:border-cyan-300/50 hover:text-cyan-200"
+            className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-700 transition hover:border-cyan-500/60 hover:text-cyan-700 dark:border-white/15 dark:bg-white/5 dark:text-slate-100 dark:hover:border-cyan-300/50 dark:hover:text-cyan-200"
           >
             <MailIcon className="h-4 w-4" />
             Get in Touch
@@ -82,10 +82,12 @@ export default function Hero() {
           {profile.stats.map((stat) => (
             <div
               key={stat.label}
-              className="flex flex-col-reverse rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-5"
+              className="flex flex-col-reverse rounded-2xl border border-slate-200 bg-white px-4 py-5 shadow-sm dark:border-white/10 dark:bg-white/[0.03] dark:shadow-none"
             >
-              <dt className="mt-1 text-xs text-slate-400">{stat.label}</dt>
-              <dd className="text-2xl font-bold text-white sm:text-3xl">{stat.value}</dd>
+              <dt className="mt-1 text-xs text-slate-500 dark:text-slate-400">{stat.label}</dt>
+              <dd className="text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white">
+                {stat.value}
+              </dd>
             </div>
           ))}
         </dl>

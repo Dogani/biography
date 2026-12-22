@@ -9,8 +9,23 @@
       content="Biography and portfolio of Eng. Peter Dogani — Software Developer working with React, ASP.NET, Node.js and Python."
     />
     <title>Eng. Peter Dogani — Software Developer</title>
+    <script>
+      // Apply the saved theme before first paint to avoid a flash of the wrong
+      // theme. Defaults to dark; the navbar toggle stores "light" or "dark".
+      ;(function () {
+        try {
+          if (localStorage.getItem('theme') === 'light') {
+            document.documentElement.classList.remove('dark')
+          } else {
+            document.documentElement.classList.add('dark')
+          }
+        } catch (e) {
+          document.documentElement.classList.add('dark')
+        }
+      })()
+    </script>
   </head>
-  <body class="bg-slate-950">
+  <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

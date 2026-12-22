@@ -10,6 +10,10 @@ A simple personal biography / portfolio website built with **React**, **Vite** a
 - **Experience** — work experience timeline
 - **Contact** — email and social links
 
+The navbar includes a **dark / light mode toggle** (sun/moon button). Dark is the
+default; the choice is saved in `localStorage` (`theme` key) and applied before
+first paint so there is no flash of the wrong theme.
+
 ## Getting Started
 
 ```bash
