@@ -20,6 +20,26 @@ export default function Hero() {
       />
 
       <div className="relative mx-auto flex min-h-[calc(100vh-4rem)] max-w-6xl flex-col items-center justify-center px-6 py-20 text-center">
+        {profile.photo && (
+          <div className="relative mb-8 shrink-0">
+            <div
+              className="absolute -inset-2 rounded-full bg-gradient-to-tr from-cyan-400 via-sky-400 to-indigo-500 opacity-50 blur-lg dark:opacity-40"
+              aria-hidden="true"
+            />
+            <div className="relative rounded-full bg-gradient-to-tr from-cyan-400 via-sky-400 to-indigo-500 p-[3px] shadow-xl shadow-cyan-500/20">
+              <img
+                src={profile.photo}
+                alt={`Portrait of ${profile.name}`}
+                width="440"
+                height="440"
+                loading="eager"
+                decoding="async"
+                className="h-32 w-32 rounded-full object-cover object-center sm:h-40 sm:w-40 lg:h-44 lg:w-44"
+              />
+            </div>
+          </div>
+        )}
+
         <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 text-xs font-medium text-emerald-700 dark:border-emerald-400/30 dark:bg-emerald-400/10 dark:text-emerald-300">
           <span className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75 dark:bg-emerald-400" />

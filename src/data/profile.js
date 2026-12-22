@@ -8,6 +8,7 @@ export const profile = {
   name: 'Eng. Peter Dogani',
   shortName: 'Peter Dogani',
   initials: 'PD',
+  photo: '/pete.jpg', // replace public/pete.jpg with your own square portrait
   title: 'Software Developer',
   tagline:
     'I design and build reliable web applications and APIs — from polished React interfaces to robust ASP.NET and Node.js backends, with Python for automation and data work.',

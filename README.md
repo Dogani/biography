@@ -4,7 +4,7 @@ A simple personal biography / portfolio website built with **React**, **Vite** a
 
 ## Sections
 
-- **Hero** — name, title, availability badge, tech pills and quick stats
+- **Hero** — portrait photo, name, title, availability badge, tech pills and quick stats
 - **About** — short biography and quick facts
 - **Skills** — React, ASP.NET, Node.js and Python
 - **Experience** — work experience timeline
@@ -34,17 +34,23 @@ npm run preview  # preview the production build
 
 All editable content lives in **`src/data/profile.js`**:
 
-- `profile` — name, title, tagline, email, social links, about paragraphs, stats
+- `profile` — name, title, tagline, email, social links, photo, about paragraphs, stats
 - `skills` — the four technology cards
 - `experience` — the work experience timeline entries
 
 > **Note:** The work experience entries (`experience`) are sample placeholders.
 > Replace the roles, companies, dates and bullet points with your real history.
 > Also update `profile.socials` — the GitHub and LinkedIn links are currently placeholders.
+>
+> The hero portrait comes from `public/pete.jpg` (square, 440×440). Replace that
+> file to change the photo, or point `profile.photo` at another file in `public/`.
 
 ## Project Structure
 
 ```
+public/
+├── pete.jpg                # Hero portrait photo
+└── favicon.svg             # Site icon
 src/
 ├── App.jsx                 # Page layout
 ├── main.jsx                # React entry point
